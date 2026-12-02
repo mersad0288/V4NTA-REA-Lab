@@ -1,0 +1,9 @@
+# Logs & temporary artifacts
+logs/*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env

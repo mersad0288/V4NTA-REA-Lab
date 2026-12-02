@@ -1,15 +1,20 @@
 # Worker Report
 
-## Previous Report — `REA-RUNTIME-006`
-- **Stage**: Phase 5F — Recover Interactive Installer Handoff
-- **Status**: `BLOCKED — WAITING_FOR_USER`
-- **Recorded Runtime**: Node `v24.18.0`; npm `11.16.0`
-- **Recorded Blocker**: User interaction required to complete the previous Node MSI wizard.
-
-## Queued Next Stage — `REA-RUNTIME-007`
+## Latest Report — `REA-RUNTIME-007`
 - **Stage**: Phase 5G — Node.js 26 Runtime Verification & Project Alignment
-- **Status**: `QUEUED`
-- **User Input**: User confirms Node.js 26 has now been manually installed and authorizes configuring the project to use Node 26.
-- **Required Verification**: Resolve node/npm executable paths and versions in the normal shell; inspect all repository runtime declarations and official REA compatibility before making minimal justified changes.
-- **Safety Boundary**: No REA installation, npm package/provider installation, REA execution, or Antigravity MCP configuration changes in this stage.
-- **Mandatory Handoff**: Antigravity must report through its internal browser to this same ChatGPT conversation after the stage, including commit SHA and verification evidence. ChatGPT reviews the actual repository/code before issuing the next command.
+- **Status**: Completed
+- **Runtime Verification**:
+  - `where.exe node`: `C:\Program Files\nodejs\node.exe` (single installation, no PATH shadowing)
+  - `node --version`: `v26.14.0`
+  - `npm --version`: `11.21.3`
+  - `where.exe npm`: `C:\Program Files\nodejs\npm`, `C:\Program Files\nodejs\npm.cmd`
+  - `npm config get prefix`: `C:\Users\Admin\AppData\Roaming\npm`
+  - `rea-agents@7.0.0 engines`: `{"node": "^22.23.4 || ^24.22.1 || >=26.12.1"}` (`v26.14.0` satisfies `>=26.12.1`)
+- **Project Alignment**:
+  - Added `.node-version` (`26.14.0`).
+  - Updated `docs/INSTALLATION_PLAN.md` with verified Node.js `v26.14.0` / npm `11.21.3` compatibility.
+  - No `package.json` or lockfiles existed; none were invented.
+- **Scheduler**:
+  - `task-494` (`* * * * *`, 1-minute daemon) active and verified.
+- **Blockers**: None.
+- **Recommended Next Action**: ChatGPT to review the aligned repository and authorize the REA dry-run (`npx -y rea-agents@latest setup --client antigravity --dry-run --json`) or installation stage.

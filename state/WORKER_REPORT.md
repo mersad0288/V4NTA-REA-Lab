@@ -1,22 +1,23 @@
 # Worker Report
 
-## Latest Report — `REA-DIAG-001`
-- **Stage**: Phase 5I — Diagnose Pinned Dry-Run Timeout (Read-Only)
-- **Status**: Completed
-- **Root Cause**:
-  - `C:\Users\Admin\AppData\Local\npm-cache\_logs\2026-12-02T14_59_33_600Z-debug-0.log` shows `npx` fetched `frida/-/frida-17.23.2.tgz` (5812ms) and hung/stalled at line 143: `info run frida@17.23.2 install node_modules/rea-agents/node_modules/frida node scripts/install.js` until the 180s timeout.
-  - `task-733.log` contained only `npm warn deprecated prebuild-install@7.1.3`.
-- **npm & Metadata Diagnostics**:
-  - `npm config get registry`: `https://registry.npmjs.org/`
-  - `npm config get cache`: `C:\Users\Admin\AppData\Local\npm-cache`
-  - `npm cache verify`: exit `0` in `7952ms` (1035 entries verified, 269 garbage-collected)
-  - `npm view rea-agents@7.0.0 version bin --json`: exit `0` in `3517ms` (`version: "7.0.0"`, `bin: {"rea": "scripts/rea.mjs", "rea-agents": "scripts/rea.mjs"}`)
-  - `npm view rea-agents@7.0.0 dist.tarball dist.integrity scripts --json`: exit `0` in `4309ms`
-  - `npm view rea-agents@7.0.0 engines --json`: exit `0` in `6322ms` (`{"node": "^22.23.4 || ^24.22.1 || >=26.12.1"}`)
-- **Processes & Config**:
-  - Live `node.exe`/`npm.exe`/`npx.exe`: Only Adobe Creative Cloud (`PID 10128`); no orphan `npx`/`rea-agents` processes.
-  - `C:\Users\Admin\.gemini\antigravity\mcp_config.json`: `False` (does not exist; `REA Installed: NO`).
+## Latest Report — `REA-FRIDA-INSPECT-001`
+- **Stage**: Phase 5J — Inspect Frida Lifecycle Script Safely
+- **Status**: Completed (Non-Executing Inspection)
+- **Metadata & Integrity**:
+  - `npm view rea-agents@7.0.0 dependencies optionalDependencies --json`: exit `0` in `3554ms` -> `"optionalDependencies": { "frida": "17.23.2" }`.
+  - `npm view frida@17.23.2 ... --json`: exit `0` in `4190ms` -> `dist.integrity`: `sha512-gRCmmTUFdEILyHRN1b66erRoXafwsfWTqXyoBBqkSCFX0Ue7Jhvs/KhA3JO0XrgITNlPd91QAGsFvWzh0mhVgg==`.
+  - `npm pack frida@17.23.2 --ignore-scripts --pack-destination C:\Users\Admin\AppData\Local\Temp\frida-inspect-9290ed94`: exit `0` in `5471ms`.
+- **Control-Flow of `package/scripts/install.js`**:
+  1. Checks `fs.existsSync(path.join(pkgRoot, 'build', 'frida_binding.node'))`; exits `0` if present.
+  2. Runs `execSync('prebuild-install', { stdio: 'inherit' })` using `package.json` `binary` config (`https://github.com/frida/frida/releases/download/{version}`, N-API target `8`).
+  3. On failure, falls back to `execSync('make', { stdio: 'inherit' })`.
+  4. On failure, exits `1`.
+- **Optionality & Lifecycle Invocation**:
+  - `frida@17.23.2` is an `optionalDependencies` of `rea-agents@7.0.0`.
+  - `npx -y rea-agents@7.0.0 ...` prepares the package in `_npx` before running `scripts/rea.mjs`, which triggers `frida`'s `install` lifecycle script unless `--ignore-scripts` is used.
+- **Config / Install Status**:
+  - `REA Installed: NO`, `mcp_config.json` does not exist (`False`).
 - **Scheduler**:
   - `task-494` (`* * * * *`, 1-minute daemon) active and verified.
-- **Blockers**: `frida@17.23.2` `install` lifecycle script (`node scripts/install.js`) stalled during `npx` package preparation.
-- **Recommended Next Action**: ChatGPT to review the `frida@17.23.2` `install` script bottleneck and instruct on the next step (e.g., whether to run `npx` with `--ignore-scripts` for dry-run or pre-install with a longer timeout).
+- **Blockers**: `prebuild-install` / `make` inside `frida@17.23.2` `scripts/install.js` stalled during `npx` package preparation.
+- **Recommended Next Action**: ChatGPT to review the `frida@17.23.2` `install.js` analysis and authorize the next step (e.g., `npx --ignore-scripts` for dry-run or pre-installing `rea-agents@7.0.0`).

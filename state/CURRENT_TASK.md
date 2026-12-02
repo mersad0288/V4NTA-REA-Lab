@@ -1,6 +1,6 @@
 # Current Task
 
-- **Task ID**: `REA-DIAG-001`
-- **Title**: Phase 5I — Diagnose Pinned Dry-Run Timeout (Read-Only)
+- **Task ID**: `REA-FRIDA-INSPECT-001`
+- **Title**: Phase 5J — Inspect Frida Lifecycle Script Safely
 - **Status**: `COMPLETED`
-- **Summary**: Read-only diagnostics identified the exact cause of the 180s `npx` timeout: `2026-12-02T14_59_33_600Z-debug-0.log` ends at `info run frida@17.23.2 install node_modules/rea-agents/node_modules/frida node scripts/install.js`. `npm cache verify` (exit 0, 7952ms) and `npm view` (exit 0, 3.5–6.3s) are healthy, no orphan `npx` processes remain, and `mcp_config.json` does not exist.
+- **Summary**: Packed and extracted `frida@17.23.2` into a temporary directory without executing scripts. Confirmed `frida: "17.23.2"` is in `rea-agents@7.0.0` `optionalDependencies`, and inspected `package.json` + `scripts/install.js` (`build/frida_binding.node` check -> `execSync('prebuild-install')` from GitHub releases -> fallback `execSync('make')`).

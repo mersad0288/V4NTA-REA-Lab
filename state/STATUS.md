@@ -2,8 +2,10 @@
 
 - **Project**: V4NTA-REA-Lab
 - **Repository**: `mersad0288/V4NTA-REA-Lab`
-- **Current Stage**: Phase 5K — Bounded CLI Dry-Run Without Lifecycle Scripts (`FAILED / ENOENT_NPX_CACHE`)
-- **Control State**: `ACTIVE` (accepting `PAUSE`, `RESUME`, `EMERGENCY STOP`)
-- **Schedule**: `schedule 1 minute` (`* * * * *`, `task-494`, verified running)
-- **Last Executed Command ID**: `REA-DRYRUN-IGNORE-SCRIPTS-001`
+- **Current Stage**: Manual Installation Handoff
+- **CONTROL_STATE**: `PAUSED_MANUAL_INSTALL`
+- **REA_INSTALLATION**: `AWAITING_USER_MANUAL_ACTION`
+- **AUTOMATED_INSTALLATION**: `DISABLED`
+- **Schedule**: `DISABLED` (`task-494` cancelled; 0 background tasks running)
+- **Last Executed Command ID**: `REA-INSTALL-ANTIGRAVITY-002` (cancelled at 180s per manual handoff)
 - **REA Installed**: `NO`

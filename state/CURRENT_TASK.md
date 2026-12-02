@@ -1,6 +1,6 @@
 # Current Task
 
-- **Task ID**: `REA-DRYRUN-001`
-- **Title**: Phase 5H — REA Setup Dry-Run Only
-- **Status**: `FAILED_TIMEOUT`
-- **Summary**: Verified Node.js `v26.14.0` (`C:\Program Files\nodejs\node.exe`), npm `11.21.3`, and `rea-agents@7.0.0` metadata. Executed `npx -y rea-agents@7.0.0 setup --client antigravity --dry-run --json` from `C:\Users\Admin` with a 180-second timeout; the command produced no stdout/stderr and timed out after 180s (`task-733` killed). Confirmed `mcp_config.json` was not created or modified.
+- **Task ID**: `REA-DIAG-001`
+- **Title**: Phase 5I — Diagnose Pinned Dry-Run Timeout (Read-Only)
+- **Status**: `COMPLETED`
+- **Summary**: Read-only diagnostics identified the exact cause of the 180s `npx` timeout: `2026-12-02T14_59_33_600Z-debug-0.log` ends at `info run frida@17.23.2 install node_modules/rea-agents/node_modules/frida node scripts/install.js`. `npm cache verify` (exit 0, 7952ms) and `npm view` (exit 0, 3.5–6.3s) are healthy, no orphan `npx` processes remain, and `mcp_config.json` does not exist.

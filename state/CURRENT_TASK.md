@@ -1,6 +1,6 @@
 # Current Task
 
-- **Task ID**: `MANUAL-INSTALL-HANDOFF`
-- **Title**: Manual REA Installation Handoff
-- **Status**: `PAUSED_MANUAL_INSTALL`
-- **Summary**: Stopped `task-893` (`npx -y rea-agents@7.0.0 setup --client antigravity`) and cancelled the 1-minute scheduler (`task-494`). Verified `No background tasks are currently running.` Awaiting user's manual REA installation and explicit instruction before resuming.
+- **Task ID**: `REA-MCP-VERIFY-001`
+- **Title**: Verify REA 7.0.0 MCP Integration in Antigravity
+- **Status**: `COMPLETED`
+- **Summary**: Invoked `rea` MCP server (`binary_session` and `inspect_analysis_settings`) in the active Antigravity session. Confirmed live server identity `rea` `7.0.0` (`rea-agents@7.0.0`), `274` MCP tools, `217` CLI commands, `6` MCP prompts, and built-in providers `rea-artifact-graph` and `rea-dotnet-static` available with zero errors.

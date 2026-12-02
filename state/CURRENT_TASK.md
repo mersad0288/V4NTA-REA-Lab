@@ -1,6 +1,6 @@
 # Current Task
 
-- **Task ID**: `REA-RUNTIME-004`
-- **Title**: Phase 5D — Diagnose Failed Interactive Install
-- **Status**: `COMPLETED`
-- **Summary**: Read-only diagnostics completed. `node-v24.23.0-x64.msi` exists with matching SHA-256. `node --version` is still `v24.18.0`. `node-v24.23.0-install.log` ends at `Action start 2:15:12: WelcomeDlg` with no `Return value 3`, `1603`, or `Access is denied` errors, and no `MsiInstaller` events in the last 2 hours, indicating the interactive wizard was not completed.
+- **Task ID**: `REA-RUNTIME-006`
+- **Title**: Phase 5F — Recover Interactive Installer Handoff
+- **Status**: `BLOCKED — WAITING_FOR_USER`
+- **Summary**: Cancelled the stalled wait task (`task-529`) without touching the user's `msiexec` process (`PID 2984`). Verified `node --version` is still `v24.18.0` and `npm --version` is `11.16.0`. Sent one concise instruction to ChatGPT/user to switch to the Windows desktop and complete Next -> Install -> UAC.

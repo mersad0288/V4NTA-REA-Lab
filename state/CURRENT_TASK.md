@@ -1,6 +1,6 @@
 # Current Task
 
-- **Task ID**: `REA-RUNTIME-006`
-- **Title**: Phase 5F — Recover Interactive Installer Handoff
-- **Status**: `BLOCKED — WAITING_FOR_USER`
-- **Summary**: Cancelled the stalled wait task (`task-529`) without touching the user's `msiexec` process (`PID 2984`). Verified `node --version` is still `v24.18.0` and `npm --version` is `11.16.0`. Sent one concise instruction to ChatGPT/user to switch to the Windows desktop and complete Next -> Install -> UAC.
+- **Task ID**: `REA-RUNTIME-007`
+- **Title**: Phase 5G — Node.js 26 Runtime Verification & Project Alignment
+- **Status**: `QUEUED`
+- **Summary**: User confirms Node.js 26 has been manually installed and authorizes aligning the applicable project runtime declarations. First verify the actual Node/npm versions and executable paths, inspect repository configuration and official REA compatibility, then make only justified Node 26 changes. REA installation and MCP changes remain out of scope until a later explicit command.
